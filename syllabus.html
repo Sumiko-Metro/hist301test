@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIST301-01 Historical Interpretation - Fall 2024</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav {
+            background: #34495e;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #3498db;
+            border-bottom-color: #e74c3c;
+            transform: translateY(-2px);
+        }
+
+        /* Content */
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.4rem;
+            border-left: 4px solid #e74c3c;
+            padding-left: 1rem;
+        }
+
+        /* Cards */
+        .info-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table th {
+            background: #3498db;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .schedule-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .schedule-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .week-number {
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Assignments */
+        .assignment-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .assignment-item:hover {
+            border-color: #3498db;
+            transform: translateX(5px);
+        }
+
+        .assignment-points {
+            background: #27ae60;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Links */
+        a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-direction: column;
+            }
+
+            .nav-link {
+                text-align: center;
+                padding: 0.8rem;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grade-scale {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .grade-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 0.8rem;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .grade-item:hover {
+            background: #e9ecef;
+            transform: scale(1.05);
+        }
+
+        .grade-letter {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>HIST301-01 Historical Interpretation</h1>
+            <div class="subtitle">Fall 2024 • 4 Credits • Hyflex Format</div>
+            <div style="margin-top: 1rem; font-size: 0.9rem;">
+                Tuesday 6:00 pm-9:20 pm • August 27-December 3, 2024
+            </div>
+        </header>
+
+        <nav class="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#overview" class="nav-link active">Overview</a></li>
+                <li class="nav-item"><a href="#instructor" class="nav-link">Instructor</a></li>
+                <li class="nav-item"><a href="#outcomes" class="nav-link">Outcomes</a></li>
+                <li class="nav-item"><a href="#materials" class="nav-link">Materials</a></li>
+                <li class="nav-item"><a href="#assignments" class="nav-link">Assignments</a></li>
+                <li class="nav-item"><a href="#schedule" class="nav-link">Schedule</a></li>
+                <li class="nav-item"><a href="#policies" class="nav-link">Policies</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <!-- Overview Section -->
+            <section id="overview" class="section active">
+                <h2>Course Overview</h2>
+                
+                <div class="info-card">
+                    <h3>Course Description</h3>
+                    <p>What is history? It is often said that history should be objective, that it should provide just the facts, that it should bring people a sense of the past "as it really was." Those who study and write history professionally tend to view these demands as extremely naïve.</p>
+                    
+                    <p>It is a fact that historians have produced radically different interpretations of particular events or developments in the past. The dominant interpretations of important events have changed greatly over time. The study of these changes is called historiography.</p>
+                    
+                    <p>Through the readings in this course, students confront such interpretive discrepancies and changes with respect to several important historical developments, which occurred in different parts of the world and in different eras.</p>
+                    
+                    <p><strong>This course is required for history majors and minors, and for students on the social studies track in the Urban Teacher Program.</strong></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Meeting Information</h3>
+                    <ul>
+                        <li><strong>Format:</strong> Hyflex (In-person at FH L117 and via Zoom)</li>
+                        <li><strong>Time:</strong> Tuesday 6:00 pm-9:20 pm</li>
+                        <li><strong>Dates:</strong> August 27-December 3, 2024</li>
+                        <li><strong>Zoom Link:</strong> <a href="https://minnstate.zoom.us/j/94923815432" target="_blank">https://minnstate.zoom.us/j/94923815432</a></li>
+                        <li><strong>Meeting ID:</strong> 949 2381 5432</li>
+                        <li><strong>Passcode:</strong> 750174</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Important Links</h3>
+                    <ul>
+                        <li><strong>Library Research Guide:</strong> <a href="https://libguides.metrostate.edu/hist301" target="_blank">https://libguides.metrostate.edu/hist301</a></li>
+                        <li><strong>Course D2L:</strong> <a href="https://metrostate.learn.minnstate.edu/d2l/home/6700425" target="_blank">Course D2L Site</a></li>
+                        <li><strong>Prerequisites:</strong> WRIT 131 Writing I</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Instructor Section -->
+            <section id="instructor" class="section">
+                <h2>Instructor & Contact Information</h2>
+                
+                <div class="contact-grid">
+                    <div class="info-card">
+                        <h3>Dr. Sumiko Otsubo (Sitcawich)</h3>
+                        <p><strong>Title:</strong> Professor of History; Chair, Department of Ethnic, Gender, Historical, and Philosophical Studies</p>
+                        <ul>
+                            <li><strong>Email:</strong> <a href="mailto:sumiko.otsubo@metrostate.edu">sumiko.otsubo@metrostate.edu</a></li>
+                            <li><strong>Phone:</strong> (651) 793-1477</li>
+                            <li><strong>Fax:</strong> (651) 793-1446</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Office Hours</h3>
+                        <p><strong>Tuesday 4:00 – 6:00 pm</strong><br>
+                        Location: SJH 308, St. Paul Campus</p>
+                        
+                        <p>If this time doesn't work, please request a Zoom meeting or in-person appointment with some possible time slots. Up to ten hours will be available for scheduled appointments each week.</p>
+                        
+                        <p><strong>Note:</strong> Email is the preferred method of contact and will result in faster responses. Be sure to put the course name in the subject line and use your Metro State email account.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Department Information</h3>
+                    <p><strong>Department:</strong> Ethnic, Gender, Historical, and Philosophical Studies (College of Liberal Arts)</p>
+                    <p><strong>Mailing Address:</strong><br>
+                    Metropolitan State University<br>
+                    700 7th Street East<br>
+                    Saint Paul, MN 55106-5000</p>
+                    <p><strong>Phone:</strong> (651) 793-1437 (NK Vang, College of Liberal Arts Support Staff)</p>
+                    <p><strong>Fax:</strong> (651) 793-1446</p>
+                </div>
+            </section>
+
+            <!-- Learning Outcomes Section -->
+            <section id="outcomes" class="section">
+                <h2>Course Learning Outcomes</h2>
+                
+                <p>Upon completion of this course, students will be able to:</p>
+                
+                <div class="info-card">
+                    <h3>LO1: Historical Analysis</h3>
+                    <p>Understand ideas, theories, and modes of historical inquiry well enough to analyze historical and contemporary developments, as demonstrated by written assignments and class participation, consistent with upper-division university standards.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>LO2: Historical Concepts</h3>
+                    <p>Understand key concepts including time, chronology, causality, change, conflict, and complexity well enough to explain, analyze and show connections among patterns of historical change and continuity.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>LO3: Multiple Perspectives</h3>
+                    <p>Understand multiple historical and contemporary viewpoints within and across cultures, demonstrated through written assignments and class participation.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>LO4: Historical Construction</h3>
+                    <p>Understand that historical knowledge and the concept of time are socially influenced constructions that lead historians to be selective in their questions and evidence.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>LO5: Critical Inquiry</h3>
+                    <p>Understand the process of critical historical inquiry as a method of reconstructing and interpreting the past.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Learning Methods</h3>
+                    <p>This course uses various assignments including reading, writing, discussions, video viewing, library research, peer-reviewing, presentations, and quizzes.</p>
+                    
+                    <h4>Learning Activities:</h4>
+                    <ol>
+                        <li><strong>Learner-Content:</strong> Assessed through quizzes and written assignments</li>
+                        <li><strong>Learner-Learner:</strong> Assessed through feedback on student discussions and collaborative group work</li>
+                        <li><strong>Learner-Instructor:</strong> Written feedback on assignments, class discussions, and individual meetings</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Materials Section -->
+            <section id="materials" class="section">
+                <h2>Required Materials</h2>
+                
+                <div class="info-card">
+                    <h3>Required Textbooks (*Available for purchase at University Bookstore)</h3>
+                    <ol>
+                        <li><strong>*Margaret MacMillan</strong>, <em>Dangerous Game: The Uses and Abuses of History</em> (New York: Modern Library, 2008). (MM)</li>
+                        <li><strong>*George G. Iggers, Q. Edward Wang and Supriya Mukherjee</strong>, <em>A Global History of Modern Historiography</em>, 2nd ed. (London and New York: Routledge, 2017) (GI) 
+                            <br><small>E-book available at library: <a href="https://ebookcentral.proquest.com/lib/metrostate/detail.action?docID=4662765" target="_blank">Library E-book Link</a></small></li>
+                        <li><strong>James West Davidson and Mark Hamilton Lytle</strong>, <em>After the Fact: The Art of Historical Detection</em>, 5th ed. (New York: McGraw-Hill, 2005) (JD) 
+                            <br><small>PDF copies of selected chapters available on D2L</small></li>
+                        <li><strong>*Paul A. Cohen</strong>, <em>History in Three Keys: The Boxers as Event, Experience, and Myth</em> (New York: Columbia University Press, 1997) (PC)</li>
+                        <li><strong>"How Statues are Falling around the World."</strong> <em>New York Times</em>. Jun 24, 2020. <a href="https://www-proquest-com.mtrproxy.mnpals.net/docview/2416163790?pq-origsite=primo" target="_blank">Available through library</a></li>
+                    </ol>
+                </div>
+
+                <div class="info-card">
+                    <h3>Video Resources</h3>
+                    <p>Videos will be watched in class when time permits. Alexander Street, Films on Demand (FOD), and Kanopy titles can be watched at home if needed. Access through the university library.</p>
+                    
+                    <p>Key videos include:</p>
+                    <ul>
+                        <li>Rashōmon (1950, 90 min) - Kanopy</li>
+                        <li>"In Search of History: China's Boxer Rebellion" (45 min.) - Alexander Street</li>
+                        <li>"China: A Century of Revolution: Part 3 Born under the Red Flag" (112 min.) - Kanopy</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="assignments" class="section">
+                <h2>Assignments & Grading</h2>
+                
+                <div class="info-card">
+                    <h3>Assignment Breakdown</h3>
+                    <div class="assignment-item">
+                        <span>Syllabus Quiz</span>
+                        <span class="assignment-points">2 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Dangerous Games (MM) Quiz</span>
+                        <span class="assignment-points">3 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Midterm Exam</span>
+                        <span class="assignment-points">20 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Research Paper Topic</span>
+                        <span class="assignment-points">2 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>History in Three Keys (PC) Quiz</span>
+                        <span class="assignment-points">3 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Paper</span>
+                        <span class="assignment-points">30 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>After the Fact (JD) Quiz</span>
+                        <span class="assignment-points">3 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Final Exam (optional)</span>
+                        <span class="assignment-points">15 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Archive Visit Oral Report</span>
+                        <span class="assignment-points">5 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Research Project Group Discussion</span>
+                        <span class="assignment-points">2 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Participation (lowest weekly grade dropped)</span>
+                        <span class="assignment-points">15 pts</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span>Extra Credit (optional)</span>
+                        <span class="assignment-points">3 pts</span>
+                    </div>
+                    <div class="assignment-item" style="border-top: 2px solid #3498db; font-weight: bold;">
+                        <span>Total</span>
+                        <span class="assignment-points" style="background: #e74c3c;">103 pts</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Grading Options</h3>
+                    <p><strong>No-Final Exam Option:</strong> Your grade will be based on your average percentage without the final.</p>
+                    <p><strong>Extra Credit:</strong> Up to 3 additional points can be added to your average grade from approved extra credit work.</p>
+                    <p><strong>Example:</strong> If your average without the final is 90% and you earned 2.5 extra credit points, your final grade would be 92.5% (A).</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Grade Scale</h3>
+                    <div class="grade-scale">
+                        <div class="grade-item">
+                            <div class="grade-letter">A</div>
+                            <div>92-100%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">A-</div>
+                            <div>90-91.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">B+</div>
+                            <div>88-89.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">B</div>
+                            <div>82-87.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">B-</div>
+                            <div>80-81.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">C+</div>
+                            <div>78-79.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">C</div>
+                            <div>72-77.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">C-</div>
+                            <div>70-71.99%</div>
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-letter">D</div>
+                            <div>0-69.99%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section id="schedule" class="section">
+                <h2>Schedule of Topics and Due Dates</h2>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Week</th>
+                            <th>Date</th>
+                            <th>Content & Readings</th>
+                            <th>Assignment Due</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="week-number">1</span></td>
+                            <td>August 27, 2024</td>
+                            <td>Introduction, Sample Archival Presentation, Primary and Secondary Sources, & Subjectivity<br>
+                            • Read Syllabus, "Statues," GI Intro. and PC Preface<br>
+                            • Watch: Rashōmon (1950, 90 min)</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">2</span></td>
+                            <td>September 3, 2024</td>
+                            <td>The Uses and Abuses of History (1)<br>
+                            • Read MM Introduction, Chaps. 1-3</td>
+                            <td>Syllabus Quiz (in class/Zoom)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">3</span></td>
+                            <td>September 10, 2024</td>
+                            <td>The Uses and Abuses of History (2)<br>
+                            • Read MM Chaps. 4-6</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">4</span></td>
+                            <td>September 17, 2024</td>
+                            <td>The Uses and Abuses of History (3)<br>
+                            • Read MM Chaps. 7-8, Conclusion</td>
+                            <td>Dangerous Games Quiz (in class/Zoom)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">5</span></td>
+                            <td>September 24, 2024</td>
+                            <td>Historiographical Traditions of the World and Nationalism<br>
+                            • Read GI Chaps. 1-2</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">6</span></td>
+                            <td>October 1, 2024</td>
+                            <td>The Historical Profession and Interwar Historical Writings<br>
+                            • Read GI Chaps. 3-4</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">7</span></td>
+                            <td>October 8, 2024</td>
+                            <td>Nationalist History: Science, Religion, Revolution, and Marxism<br>
+                            • Read GI Chaps. 5-6<br>
+                            • Writing Tutorial Demo (6:15 pm)<br>
+                            • Midterm Review</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">8</span></td>
+                            <td>October 15, 2024</td>
+                            <td>Islamism, Marxism, and Critical Retrospect<br>
+                            • Read GI Chaps. 7-8, Conclusion</td>
+                            <td>Midterm (D2L by 11:59 pm)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">9</span></td>
+                            <td>October 22, 2024</td>
+                            <td>Boxers as Event/History<br>
+                            • Read PC pp. 1-95<br>
+                            • Watch: "China's Boxer Rebellion" (45 min.)</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">10</span></td>
+                            <td>October 29, 2024</td>
+                            <td>Boxers as Event/History<br>
+                            • Read PC pp. 96-208</td>
+                            <td>Paper Topic (D2L by 11:59 pm)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">11</span></td>
+                            <td>November 5, 2024</td>
+                            <td>Boxers as Myth<br>
+                            • Read PC pp. 211-297<br>
+                            • Watch: "China: A Century of Revolution" (part)</td>
+                            <td>History in Three Keys Quiz (in class/Zoom)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">12</span></td>
+                            <td>November 12, 2024</td>
+                            <td>Reexamining History Narratives (1)<br>
+                            • Read JD Prologue and Chaps. 2, 5<br>
+                            • Library Demo, Comics Biography Research and Zine Making Presentation (6:15 pm)</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">13</span></td>
+                            <td>November 19, 2024</td>
+                            <td>Reexamining History Narratives (2)<br>
+                            • Read JD Chaps. 8, 9</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">14</span></td>
+                            <td>November 26, 2024</td>
+                            <td>Reexamining History Narratives (3)<br>
+                            • Read JD Chaps. 12, 15<br>
+                            • Final Exam Review</td>
+                            <td>After the Fact Quiz (in class/Zoom)<br>
+                            Paper (D2L by 11:59 pm)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="week-number">15</span></td>
+                            <td>December 3, 2024</td>
+                            <td>Research Project Group Discussion<br>
+                            • Read your group peers' papers<br>
+                            • Complete all late work if permitted</td>
+                            <td>Final Exam (optional, D2L by 11:59 pm)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Policies Section -->
+            <section id="policies" class="section">
+                <h2>Course Policies</h2>
+                
+                <div class="info-card">
+                    <h3>Course Format</h3>
+                    <p><strong>Hyflex/Bimodal Course:</strong> Dr. Otsubo will be in class every Tuesday from 6:00-9:20 pm during the fall semester. Students have the option to attend either in-person or via Zoom.</p>
+                    
+                    <p><strong>Assignment Types:</strong></p>
+                    <ul>
+                        <li>Timed quizzes (in class or remotely during class time)</li>
+                        <li>Online asynchronous assignments (exams, paper topic, paper) due by 11:59 pm on specific Tuesdays</li>
+                    </ul>
+                    
+                    <p><strong>Communication:</strong> Check your Metro email account regularly for weekly reminders and updates.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Attendance & Participation</h3>
+                    <p><strong>Requirements:</strong> Regular attendance, completion of reading and writing assignments as scheduled, and informed participation are necessary for successful completion.</p>
+                    
+                    <p><strong>Participation Grading:</strong></p>
+                    <ul>
+                        <li>Absence = 0 points for participation that week</li>
+                        <li>Missing 20+ minutes = half attendance (grade of D)</li>
+                        <li>Lowest weekly participation grade will be dropped</li>
+                        <li>To receive an A for weekly participation, you must be present physically and mentally for the entire session with thorough knowledge of readings and active, critical comments</li>
+                    </ul>
+                    
+                    <p><strong>Zoom Attendance:</strong> Video must be on for effective assessment of engagement. Contact instructor if this is not possible to discuss alternatives.</p>
+                    
+                    <p><strong>Excessive Absenteeism:</strong> Four or more absences will result in a Failure (F) in the course.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Classroom Expectations</h3>
+                    <p><strong>Respect:</strong> Students should always show respect to the class and classmates, including listening to others' views.</p>
+                    
+                    <p><strong>Prohibited During Class:</strong></p>
+                    <ul>
+                        <li>Checking emails and cell phone texts</li>
+                        <li>Taking unauthorized breaks</li>
+                        <li>Other activities that detract from class participation</li>
+                    </ul>
+                    
+                    <p>These behaviors will negatively impact your weekly attendance grade. If you have concerns, please discuss with the instructor in advance.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Make-Up Policy</h3>
+                    <p><strong>No Make-Up Opportunities:</strong> There are no opportunities to make up for absences, though the lowest weekly participation grade will be dropped.</p>
+                    
+                    <p><strong>Extra Credit:</strong> If you want to make up for lost points, consider taking advantage of extra credit opportunities (limit: one event per semester, up to 3 points).</p>
+                    
+                    <p><strong>No Distinction:</strong> No distinction is made between excused and unexcused absences.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Late Submission Policy</h3>
+                    <p>Review the late submission policy for all assignments. Assignment due dates are located in the Course Schedule. Use the HIST 301 Semester Planning document to check assignment deadlines.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Copyright Notice</h3>
+                    <p>© Sumiko Otsubo Sitcawich, 2024. All rights reserved. This material may not be reproduced, displayed, modified or distributed without the express prior written permission of the copyright holder. For permission, contact <a href="mailto:sumiko.otsubo@metrostate.edu">sumiko.otsubo@metrostate.edu</a>.</p>
+                </div>
+            </section>
+        </main>
+
+        <button class="back-to-top" onclick="scrollToTop()" title="Back to Top">↑</button>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const backToTopButton = document.querySelector('.back-to-top');
+
+            // Navigation click handlers
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        
+                        // Smooth scroll to top of content
+                        document.querySelector('.content').scrollIntoView({ 
+                            behavior: 'smooth' 
+                        });
+                    }
+                });
+            });
+
+            // Back to top button functionality
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.altKey) {
+                    const currentActive = document.querySelector('.nav-link.active');
+                    const currentIndex = Array.from(navLinks).indexOf(currentActive);
+                    
+                    if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                        e.preventDefault();
+                        navLinks[currentIndex - 1].click();
+                    } else if (e.key === 'ArrowRight' && currentIndex < navLinks.length - 1) {
+                        e.preventDefault();
+                        navLinks[currentIndex + 1].click();
+                    }
+                }
+            });
+
+            // Enhanced table interactions
+            const tableRows = document.querySelectorAll('.schedule-table tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('click', function() {
+                    // Add a subtle highlight effect when clicking on schedule rows
+                    this.style.backgroundColor = '#e3f2fd';
+                    setTimeout(() => {
+                        this.style.backgroundColor = '';
+                    }, 1000);
+                });
+            });
+
+            // Assignment item hover effects
+            const assignmentItems = document.querySelectorAll('.assignment-item');
+            assignmentItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 4px 8px rgba(52, 152, 219, 0.2)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '';
+                });
+            });
+
+            // Info card animations
+            const infoCards = document.querySelectorAll('.info-card');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            infoCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Search functionality
+            let searchTimeout;
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'f') {
+                    e.preventDefault();
+                    createSearchBox();
+                }
+            });
+
+            function createSearchBox() {
+                // Remove existing search box if present
+                const existingSearch = document.querySelector('.search-box');
+                if (existingSearch) {
+                    existingSearch.remove();
+                }
+
+                const searchBox = document.createElement('div');
+                searchBox.className = 'search-box';
+                searchBox.innerHTML = `
+                    <input type="text" placeholder="Search syllabus..." style="
+                        position: fixed;
+                        top: 20px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        z-index: 1000;
+                        padding: 10px 15px;
+                        border: 2px solid #3498db;
+                        border-radius: 25px;
+                        font-size: 14px;
+                        width: 300px;
+                        background: white;
+                        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                    ">
+                `;
+                
+                document.body.appendChild(searchBox);
+                const input = searchBox.querySelector('input');
+                input.focus();
+
+                input.addEventListener('input', function() {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        highlightSearchResults(this.value.toLowerCase());
+                    }, 300);
+                });
+
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        searchBox.remove();
+                        clearHighlights();
+                    }
+                });
+
+                input.addEventListener('blur', function() {
+                    setTimeout(() => {
+                        searchBox.remove();
+                        clearHighlights();
+                    }, 200);
+                });
+            }
+
+            function highlightSearchResults(searchTerm) {
+                clearHighlights();
+                if (searchTerm.length < 2) return;
+
+                const walker = document.createTreeWalker(
+                    document.querySelector('.content'),
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+
+                const textNodes = [];
+                let node;
+                while (node = walker.nextNode()) {
+                    textNodes.push(node);
+                }
+
+                textNodes.forEach(textNode => {
+                    if (textNode.textContent.toLowerCase().includes(searchTerm)) {
+                        const parent = textNode.parentNode;
+                        const regex = new RegExp(`(${searchTerm})`, 'gi');
+                        const highlightedText = textNode.textContent.replace(regex, '<mark style="background: #ffeb3b; padding: 2px;">$1</mark>');
+                        
+                        const wrapper = document.createElement('span');
+                        wrapper.innerHTML = highlightedText;
+                        parent.replaceChild(wrapper, textNode);
+                        wrapper.setAttribute('data-search-highlight', 'true');
+                    }
+                });
+            }
+
+            function clearHighlights() {
+                const highlights = document.querySelectorAll('[data-search-highlight]');
+                highlights.forEach(highlight => {
+                    const parent = highlight.parentNode;
+                    parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                    parent.normalize();
+                });
+            }
+
+            // Print functionality
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'p') {
+                    e.preventDefault();
+                    window.print();
+                }
+            });
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Additional utility functions
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const navLink = document.querySelector(`[href="#${sectionId}"]`);
+            
+            if (section && navLink) {
+                navLink.click();
+            }
+        }
+
+        // Accessibility improvements
+        document.addEventListener('keydown', function(e) {
+            // Tab navigation enhancement
+            if (e.key === 'Tab') {
+                const focusedElement = document.activeElement;
+                if (focusedElement.classList.contains('nav-link')) {
+                    focusedElement.style.outline = '2px solid #3498db';
+                    setTimeout(() => {
+                        focusedElement.style.outline = '';
+                    }, 2000);
+                }
+            }
+        });
